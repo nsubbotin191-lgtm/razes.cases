@@ -12,6 +12,7 @@ html,body{background:#090a0e;color:#f4f4f6;font-family:system-ui,-apple-system,s
 .flake{position:absolute;top:-24px;color:#fff;text-shadow:0 0 6px rgba(255,255,255,.9);animation:snowFall linear infinite}
 @keyframes snowFall{0%{transform:translateY(0) rotate(0deg)}100%{transform:translateY(115vmax) rotate(360deg)}}
 #app{display:flex;flex-direction:column;height:100vh;width:100vw;position:fixed;inset:0;opacity:0;transition:opacity .5s}
+  @media(orientation:portrait){#splash,#app{width:100vh;height:100vw;transform:rotate(90deg);transform-origin:top left;left:100vw;top:0}}
 .top{flex:0 0 auto;background:#11131a;border-bottom:1px solid #1f2330;position:relative;z-index:10}
 .hdr{display:flex;justify-content:space-between;align-items:center;padding:5px 12px;height:36px}
 .hdr h1{font-size:.9rem;font-weight:900;letter-spacing:.5px;display:flex;align-items:center;gap:6px}
@@ -144,7 +145,7 @@ html,body{background:#090a0e;color:#f4f4f6;font-family:system-ui,-apple-system,s
         <div class="stage">
           <div id="m8-wrap" onclick="revCar()" style="position:relative;display:flex;align-items:center;justify-content:center">
             <div id="m8-glow" style="position:absolute;bottom:6px;width:270px;height:24px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(56,189,248,.65),transparent 70%);filter:blur(4px)"></div>
-            <img id="car-img" src="Image.png" style="position:relative;z-index:2;max-height:134px;max-width:320px;object-fit:contain;mix-blend-mode:lighten;filter:drop-shadow(0 10px 10px rgba(0,0,0,.85))">
+            <im134px"car-img" src="Image.png" style="position:relative;z-index:2;max-height:195px;max-width:320px;object-fit:contain;mix-blend-mode:lighten;filter:drop-shadow(0 10px 10px rgba(0,0,0,.85))">
             <svg id="m8-fx" viewBox="0 0 340 132" style="position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none">
               <g id="m8-lgt" style="display:none">
                 <polygon id="m8-b1" points="118,69 52,88 78,96 124,72" fill="rgba(56,189,248,.42)"/>
