@@ -1,9 +1,0 @@
-{
-  "name": "RAZES CASE",
-  "short_name": "RAZES CASE",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "orientation": "landscape",
-  "background_color": "#0b0c10",
-  "theme_color": "#0b0c10"
-}
