@@ -251,7 +251,21 @@ html,body{background:#090a0e;color:#f4f4f6;font-family:system-ui,-apple-system,s
     <div class="col-r">
       <div class="slots-grid" id="tree-slots" style="grid-template-columns:repeat(2,1fr)"></div>
       <button class="obtn" id="mg-btn" onclick="startMiniGame()">🎮 МИНИ-ИГРА: ПОЙМАЙ УКРАШЕНИЯ</button>
-      <button class="next-car" id="vw-claim-btn" onclick="claimNyBus()">🎄 ЗАБРАТЬ НОВОГОДНИЙ VW BUS!</button>
+            <div class="t-card" style="border-color:#fbbf24;background:radial-gradient(circle at 50% 40%,rgba(239,68,68,.18),#12151e);text-align:center;margin:0">
+        <div class="t-tit" style="color:#fbbf24;margin-bottom:2px">🏆 ГЛАВНЫЙ ПРИЗ: НОВОГОДНИЙ VW BUS</div>
+        <svg viewBox="30 42 390 88" style="width:100%;height:54px">
+          <path d="M 50 115 L 54 52 L 376 52 L 394 84 L 396 115 L 378 117 L 50 117 Z" fill="#881337" stroke="#fda4af" stroke-width="1.5"/>
+          <path d="M 52 82 L 382 82 L 376 52 L 54 52 Z" fill="#15803d"/>
+          <path d="M 51 84 Q 95 79 135 84 T 215 84 T 295 84 T 386 84" fill="none" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 70 78 L 74 58 L 145 58 L 145 78 Z M 156 78 L 156 58 L 235 58 L 235 78 Z M 246 78 L 246 58 L 325 58 L 325 78 Z M 336 78 L 336 58 L 370 58 L 382 78 Z" fill="#0f172a"/>
+          <g fill="#f8fafc"><circle cx="145" cy="96" r="2.5"/><path d="M 162 103 L 172 95 L 182 103 L 176 92 L 168 92 Z"/><path d="M 192 103 L 202 95 L 212 103 L 206 92 L 198 92 Z"/><path d="M 225 104 L 248 104 L 252 94 L 222 96 Z"/></g>
+          <circle cx="384" cy="96" r="8" fill="none" stroke="#16a34a" stroke-width="4"/><circle cx="384" cy="96" r="8" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="3 4"/>
+          <circle cx="66" cy="52" r="2.5" fill="#ef4444"/><circle cx="106" cy="52" r="2.5" fill="#fbbf24"/><circle cx="146" cy="52" r="2.5" fill="#3b82f6"/><circle cx="186" cy="52" r="2.5" fill="#22c55e"/><circle cx="226" cy="52" r="2.5" fill="#ef4444"/><circle cx="266" cy="52" r="2.5" fill="#fbbf24"/><circle cx="306" cy="52" r="2.5" fill="#3b82f6"/><circle cx="346" cy="52" r="2.5" fill="#22c55e"/>
+          <circle cx="106" cy="115" r="16" fill="#090a0e" stroke="#fbbf24" stroke-width="1.5"/><circle cx="334" cy="115" r="16" fill="#090a0e" stroke="#fbbf24" stroke-width="1.5"/>
+        </svg>
+        <button class="obtn" id="vw-claim-btn" style="width:100%;padding:6px;font-size:.66rem" onclick="claimNyBus()" disabled>🔒 ЗАБРАТЬ (Ёлка 0/4 • Кейсы 0/50)</button>
+      </div>
+
     </div>
   </div>
   <div class="pg" id="pg4">
@@ -382,7 +396,11 @@ function renderTree(){
     box.appendChild(el);
   }
   const cb=$('vw-claim-btn');
-  if(cb)cb.style.display=(isBusUnlocked()&&!treeSt.busGot)?'block':'none';
+   if(cb){
+    cb.disabled=!isBusUnlocked()||treeSt.busGot;
+    cb.textContent=treeSt.busGot?'✅ ПОЛУЧЕНО В ГАРАЖ':(isBusUnlocked()?'🎄 ЗАБРАТЬ НОВОГОДНИЙ VW BUS!':'🔒 ЗАБРАТЬ (Ёлка '+cnt+'/4 • Кейсы '+nyOpened+'/50)');
+  }
+
 }
 function claimNyBus(){if(!isBusUnlocked()||treeSt.busGot)return;treeSt.busGot=true;pickCar(3);tab(0)}
 function startMiniGame(){
