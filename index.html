@@ -116,13 +116,13 @@ html,body{background:#090a0e;color:#f4f4f6;font-family:system-ui,-apple-system,s
 <body>
 <div id="splash">
   <div id="sirens"></div>
-  <div id="snow-box"></div>
   <div style="position:relative;z-index:2;text-align:center">
     <div style="font-size:2.4rem;font-weight:900;letter-spacing:3px;color:#fff;text-shadow:0 0 28px rgba(239,68,68,.9),0 0 12px rgba(59,130,246,.8)">RAZES CASE</div>
     <div style="font-size:.8rem;letter-spacing:4px;color:#fbbf24;font-weight:800;margin-top:6px">СИМУЛЯТОР КЕЙСОВ</div>
   </div>
 </div>
 <div id="app">
+  <div id="snow-box"></div>
   <div class="top">
     <div class="hdr">
       <h1>RAZES CASE <span class="vtag">10.0</span></h1>
@@ -146,30 +146,6 @@ html,body{background:#090a0e;color:#f4f4f6;font-family:system-ui,-apple-system,s
           <div class="s-inc" id="inc">+0 🪙/мин</div>
         </div>
         <div class="stage">
-          <svg id="hero-svg" viewBox="0 0 440 140" onclick="revCar()">
-            <defs>
-              <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop id="bg1" offset="0%" stop-color="#dc2626"/><stop id="bg2" offset="50%" stop-color="#991b1b"/><stop id="bg3" offset="100%" stop-color="#450a0a"/></linearGradient>
-              <radialGradient id="ug" cx="50%" cy="50%" r="50%"><stop id="ug1" offset="0%" stop-color="#38bdf8" stop-opacity=".55"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
-              <clipPath id="bclip"><path id="clip-p" d=""/></clipPath>
-            </defs>
-            <ellipse cx="220" cy="126" rx="185" ry="11" fill="url(#ug)"/>
-            <ellipse cx="220" cy="123" rx="175" ry="7" fill="rgba(0,0,0,.75)"/>
-            <g id="p-flame" style="display:none"><polygon points="34,108 6,102 22,110 2,115 34,115" fill="#f97316"/><polygon points="34,110 14,107 24,112 12,114 34,114" fill="#fef08a"/></g>
-            <path id="car-body" d="" fill="url(#bg)" stroke="#f87171" stroke-width="1.5"/>
-            <g clip-path="url(#bclip)">
-              <g id="v-1" style="display:none"><rect x="150" y="50" width="16" height="80" fill="rgba(255,255,255,.85)" transform="skewX(-22)"/><rect x="174" y="50" width="8" height="80" fill="rgba(255,255,255,.85)" transform="skewX(-22)"/></g>
-              <g id="v-2" style="display:none"><polygon points="30,118 410,72 410,92 30,118" fill="#fbbf24" opacity=".85"/><polygon points="30,118 410,96 410,108 30,118" fill="#fff" opacity=".9"/></g>
-              <g id="v-3" style="display:none"><polygon points="60,118 140,65 190,118" fill="#111827" opacity=".75"/><polygon points="210,118 280,60 350,118" fill="#38bdf8" opacity=".55"/></g>
-            </g>
-            <path id="car-glass" d="" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
-            <g id="p-salon" style="display:none"><path d="M 168 83 L 178 68 L 188 68 L 184 83 Z" fill="#ef4444"/><circle cx="256" cy="77" r="5" fill="none" stroke="#f59e0b" stroke-width="2"/></g>
-            <g id="det-0"><polygon points="155,95 215,82 225,105 162,108" fill="rgba(0,0,0,.35)"/></g>
-            <g id="det-1" style="display:none"><line x1="210" y1="64" x2="210" y2="115" stroke="rgba(0,0,0,.45)" stroke-width="1.5"/></g>
-            <g id="p-kit" style="display:none"><rect x="30" y="114" width="378" height="5" rx="2" fill="#111827" stroke="#374151" stroke-width=".8"/><polygon points="384,114 412,114 406,119 384,119" fill="#090a0e"/></g>
-            <g id="p-wing" style="display:none"><polygon points="52,110 58,90 65,90 60,110" fill="#111827"/><polygon points="32,88 80,86 78,92 30,92" fill="#090a0e" stroke="#ef4444" stroke-width="1.2"/><polygon points="28,84 35,84 33,94 27,94" fill="#ef4444"/></g>
-            <g id="ex-roof" style="display:none"><rect x="196" y="56" width="18" height="6" rx="2" fill="#ef4444"/><rect x="214" y="56" width="18" height="6" rx="2" fill="#3b82f6"/></g>
-            <g id="ex-bmp" style="display:none"><polygon points="388,104 416,108 414,119 386,119" fill="#090a0e" stroke="#fbbf24" stroke-width="1.2"/></g>
-            <g id="ex-sp2" style="display:none"><polygon points="50,110 56,82 63,82 58,110" fill="#111827"/><polygon points="28,80 82,78 80,84 26,84" fill="#090a0e" stroke="#fbbf24" stroke-width="1.3"/><polygon points="32,89 78,87 76,92 30,92" fill="#111827" stroke="#ef4444" stroke-width="1"/><polygon points="24,76 31,76 29,94 23,94" fill="#fbbf24"/></g>
             <g id="p-light" style="display:none"><polygon id="l-lens" points="374,95 402,100 396,105 372,100" fill="#38bdf8"/><polygon id="l-beam" points="402,100 440,90 440,118 396,105" fill="rgba(56,189,248,.28)"/></g>
             <g id="p-wheels"><circle cx="106" cy="115" r="21" fill="#090a0e" stroke="#1f2937" stroke-width="2"/><circle cx="106" cy="115" r="11" fill="#4b5563"/><circle cx="334" cy="115" r="21" fill="#090a0e" stroke="#1f2937" stroke-width="2"/><circle cx="334" cy="115" r="11" fill="#4b5563"/></g>
             <g id="p-wheels-on" style="display:none"><circle cx="106" cy="115" r="22" fill="#090a0e" stroke="#111827" stroke-width="2"/><circle cx="106" cy="115" r="14" fill="#1f2937" stroke="#fbbf24" stroke-width="1.5"/><circle cx="106" cy="115" r="4" fill="#ef4444"/><circle cx="334" cy="115" r="22" fill="#090a0e" stroke="#111827" stroke-width="2"/><circle cx="334" cy="115" r="14" fill="#1f2937" stroke="#fbbf24" stroke-width="1.5"/><circle cx="334" cy="115" r="4" fill="#ef4444"/></g>
