@@ -1,0 +1,18 @@
+{
+  "name": "RAZES CASE",
+  "short_name": "RAZES CASE",
+  "start_url": "/razes.cases/",
+  "scope": "/razes.cases/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0b0c10",
+  "theme_color": "#0b0c10",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
