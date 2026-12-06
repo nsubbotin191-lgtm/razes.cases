@@ -430,6 +430,63 @@ function startMiniGame(){
   }
   requestAnimationFrame(loopMg);
 }
+  function openSlot(it){slotId=it.id;vib(12);$('sico').innerHTML=svgs[it.id];$('stit').textContent=it.n;const act=$('sact'),sub=$('ssub');if(car[it.id]){sub.textContent='Деталь установлена на авто';act.style.display='block';act.textContent='СНЯТЬ НА СКЛАД'}else if(inv.some(x=>x.id===it.id)){sub.textContent='Эта деталь есть у тебя на складе';act.style.display='block';act.textContent='УСТАНОВИТЬ СО СКЛАДА'}else{sub.textContent='Выбивается из кейсов';act.style.display='none'}$('smdl').style.display='flex'}
+function doSlot(){$('smdl').style.display='none';if(!slotId)return;if(car[slotId]){inv.push(car[slotId]);delete car[slotId];snd(660,330,.15,'sine',.12);vib(25)}else{const idx=inv.findIndex(x=>x.id===slotId);if(idx!==-1){car[slotId]=inv.at(idx);inv.splice(idx,1);snd(440,880,.18,'sine',.14);vib(30)}}slotId=null;sync()}
+function renderPass(){
+  const box=$('pass-list');if(!box)return;box.innerHTML='';let ready=0;
+  passTasks.forEach((q,i)=>{
+    const val=Math.min(q.max,pStats[q.k]||0),done=val>=q.max,cl=!!pStats.claimed[q.id];
+    if(done&&!cl)ready++;
+    const row=document.createElement('div');row.className='p-row'+(cl?' clm':(done?' rdy':''));
+    const info=document.createElement('div');
+    const tit=document.createElement('div');tit.className='p-tit';tit.textContent=q.t+' ('+val+'/'+q.max+')';
+    const rw=document.createElement('div');rw.className='p-rw';rw.textContent='Награда: '+q.rw;
+    info.appendChild(tit);info.appendChild(rw);row.appendChild(info);
+    const b=document.createElement('button');b.className='p-btn';
+    if(cl){b.textContent='ПОЛУЧЕНО';b.disabled=true}else if(done){b.textContent='ЗАБРАТЬ';b.onclick=()=>claimPass(i)}else{b.textContent=val+'/'+q.max;b.disabled=true}
+    row.appendChild(b);box.appendChild(row);
+  });
+  if($('pbdg')){$('pbdg').textContent=ready;$('pbdg').style.display=ready?'block':'none'}
+  const eb=$('ex-sw');if(!eb)return;eb.innerHTML='';
+  const exList=new Array({k:'roof',n:'🚨 Люстра ДПС'},{k:'bmp',n:'🛡️ Бампер GT'},{k:'sp2',n:'👑 Спойлер GT3'});
+  let hasAny=false;
+  for(const it of exList){if(pStats.ex[it.k]){hasAny=true;const btn=document.createElement('button');btn.className='vbtn'+(cur.ex[it.k]?' act':'');btn.textContent=it.n+(cur.ex[it.k]?' [ВКЛ]':'');btn.onclick=()=>toggleEx(it.k);eb.appendChild(btn)}}
+  if(!hasAny){const sp=document.createElement('span');sp.style.cssText='font-size:.64rem;color:#6b7280';sp.textContent='Открой в RAZE PASS';eb.appendChild(sp)}
+}
+function updateCar(){
+  const m=carsMeta.at(tier)||carsMeta.at(0),p=tier===3?paints.at(7):paints.at(pIdx),lc=lColors.at(lIdx),st=getStats();
+  $('cname').textContent='#'+(fIdx+1)+' '+m.name;$('fleet-hint').textContent='АВТОПАРК: '+fleet.length+' ШТ. • НАЖМИ НА АВТО ДЛЯ ГАЗА';
+  $('prev-c').style.visibility=fleet.length>1?'visible':'hidden';$('next-c').style.visibility=fleet.length>1?'visible':'hidden';
+  $('prog').textContent=st.cnt+' / 9 деталей';$('hp').textContent=st.hp+' Л.С.';$('inc').textContent='+'+st.inc+' 🪙/мин';
+  $('sroom').classList.toggle('vip',st.cnt===9);$('car-body').setAttribute('d',m.bp);$('clip-p').setAttribute('d',m.bp);$('car-glass').setAttribute('d',m.gp);
+  $('det-0').style.display=tier===0?'block':'none';$('det-1').style.display=(tier===1||tier===2)?'block':'none';
+  if($('vw-ny'))$('vw-ny').style.display=tier===3?'block':'none';
+  $('p-wheels').style.display=car.whl?'none':'block';$('p-wheels-on').style.display=car.whl?'block':'none';$('p-kit').style.display=car.kit?'block':'none';
+  $('bg1').setAttribute('stop-color',p.c1);$('bg2').setAttribute('stop-color',p.c2);$('bg3').setAttribute('stop-color',p.c3);$('car-body').setAttribute('stroke',p.str);
+  for(let v=1;v<=3;v++)$('v-'+v).style.display=(tier!==3&&vIdx===v)?'block':'none';
+  $('p-salon').style.display=(car.seat||car.whl2||car.dash)?'block':'none';$('p-light').style.display=(car.lgt||strobOn)?'block':'none';
+  if(!strobOn){$('l-lens').setAttribute('fill',lc.lens);$('l-beam').setAttribute('fill',lc.beam);$('ug1').setAttribute('stop-color',lc.glow)}
+  $('p-wing').style.display=(car.wng&&!cur.ex.sp2&&tier!==3)?'block':'none';$('p-flame').style.display=car.eng?'block':'none';
+  if($('ex-roof'))$('ex-roof').style.display=cur.ex.roof?'block':'none';if($('ex-bmp'))$('ex-bmp').style.display=cur.ex.bmp?'block':'none';if($('ex-sp2'))$('ex-sp2').style.display=cur.ex.sp2?'block':'none';
+  $('next-btn').style.display=(st.cnt===9&&fIdx===fleet.length-1)?'block':'none';
+  const nyB=$('pick-ny');if(nyB){nyB.disabled=!isBusUnlocked();nyB.textContent=isBusUnlocked()?'🎄 НОВОГОДНИЙ VW BUS':'🔒 НОВОГОДНИЙ VW BUS (Ёлка + '+nyOpened+'/50)'}
+  const s1=car.whl&&car.kit&&car.bdy,s2=s1&&car.seat&&car.whl2&&car.dash;
+  $('t1').className='ccard'+(cIdx===1?' act':'')+(s1?'':' lck');$('t1').firstChild.textContent=(s1?'':'🔒 ')+'2. САЛОН';
+  $('t2').className='ccard'+(cIdx===2?' act':'')+(s2?'':' lck');$('t2').firstChild.textContent=(s2?'':'🔒 ')+'3. ТЮНИНГ';
+  if($('t3'))$('t3').classList.toggle('act',cIdx===3);if($('t4'))$('t4').classList.toggle('act',cIdx===4);
+  const sg=$('slots');sg.innerHTML='';
+  for(let k=0;k<3;k++)for(let it of cases.at(k).items)if(it.id){const on=!!car[it.id],inS=!on&&inv.some(x=>x.id===it.id),el=document.createElement('div');el.className='slot'+(on?' on':'');el.innerHTML=svgs[it.id];const sn=document.createElement('div');sn.className='slot-n';sn.textContent=it.n;const sst=document.createElement('div');sst.className='slot-st';sst.textContent=on?'Снять':(inS?'На складе':'Пусто');el.appendChild(sn);el.appendChild(sst);el.onclick=()=>openSlot(it);sg.appendChild(el)}
+  renderPass();renderTree();return st.inc;
+}
+function openPick(){if(Object.keys(car).length<9)return;vib(15);$('nmdl').style.display='flex'}
+function pickCar(idx){if(idx===3&&!isBusUnlocked())return;$('nmdl').style.display='none';saveCur();fleet.push({tier:idx,car:{},p:idx===3?7:0,l:0,v:0,st:false,ex:{}});fIdx=fleet.length-1;cur=fleet.at(fIdx);car=cur.car;tier=cur.tier;pIdx=cur.p;lIdx=0;vIdx=0;strobOn=false;cIdx=0;snd(523,1046,.3,'sine',.16);vib(new Array(60,40,100));initStudio();fillTrack();sync()}
+function fillTrack(){trk.style.transition='none';trk.style.transform='translateX(0)';trk.innerHTML='';for(let i=0;i<10;i++)trk.appendChild(mk(rnd(),null));const ll=$('llist');ll.innerHTML='';for(let it of cases.at(cIdx).items){const row=document.createElement('div');row.className='l-row '+it.r;const lf=document.createElement('div');lf.className='l-left';lf.innerHTML=svgs[it.ic||it.id||'bolt'];const nm=document.createElement('span');nm.textContent=it.n;lf.appendChild(nm);const pr=document.createElement('span');pr.style.cssText='color:#fbbf24;font-weight:800';pr.textContent='+'+it.p+' 🪙';row.appendChild(lf);row.appendChild(pr);ll.appendChild(row)}}
+function setCase(i){const s1=car.whl&&car.kit&&car.bdy,s2=s1&&car.seat&&car.whl2&&car.dash;if(spin||cIdx===i||(i===1&&!s1)||(i===2&&!s2)){vib(15);return}cIdx=i;vib(10);snd(500,700,.06,'sine',.08);for(let k=0;k<5;k++)if($('t'+k))$('t'+k).classList.toggle('act',k===i);updateCar();fillTrack();sync()}
+function addCoins(n){bal+=n;$('pmdl').style.display='none';snd(600,1100,.14,'sine',.12);vib(20);sync()}
+function ask(i){if(i===-1&&!inv.length)return;sI=i;vib(10);if(i===-1){let sum=0;for(let x of inv)sum+=x.p;$('cico').innerHTML=svgs.eng;$('ctxt').textContent='Продать весь склад ('+inv.length+' шт.) за +'+sum+' 🪙?'}else{$('cico').innerHTML=svgs[inv.at(i).ic||inv.at(i).id||'bolt'];$('ctxt').textContent='Продать «'+inv.at(i).n+'» за +'+inv.at(i).p+' 🪙?'}$('cmdl').style.display='flex'}
+function yes(){$('cmdl').style.display='none';if(sI===null)return;if(sI===-1){for(let x of inv)bal+=x.p;inv.length=0;snd(880,1400,.1,'sine',.1);vib(18)}else{bal+=inv.at(sI).p;inv.splice(sI,1);snd(880,1320,.07,'sine',.09);vib(12)}sI=null;sync()}
+function sync(){saveCur();localStorage.setItem('rz_sinv',JSON.stringify(inv));localStorage.setItem('rz_sbal',bal);localStorage.setItem('rz_sfleet2',JSON.stringify(fleet));localStorage.setItem('rz_sfidx2',fIdx);localStorage.setItem('rz_sbonus',lastBonus);localStorage.setItem('rz_spass',JSON.stringify(pStats));localStorage.setItem('rz_nykeys',nyKeys);localStorage.setItem('rz_nyopen',nyOpened);localStorage.setItem('rz_tree',JSON.stringify(treeSt));updateCar();const cs=cases.at(cIdx),left=bonusLeft();if($('b-tmr'))$('b-tmr').textContent=left>0?fmtTime(left):'БЕСПЛАТНО';$('bal').textContent=bal;if($('keys'))$('keys').textContent=nyKeys;$('cnt').textContent=inv.length;$('bdg').textContent=inv.length;$('bdg').style.display=inv.length?'block':'none';if(cs.keyCase){btn.textContent='ОТКРЫТЬ ЗА 1 КЛЮЧ 🔑 ('+nyKeys+')';btn.disabled=spin||nyKeys<1}else if(cs.bonus){btn.textContent=left>0?'ДОСТУПНО ЧЕРЕЗ '+fmtTime(left):'ОТКРЫТЬ БОНУСНЫЙ КЕЙС';btn.disabled=spin||left>0}else{btn.textContent='ОТКРЫТЬ КЕЙС • '+cs.cost+' 🪙';btn.disabled=spin||bal<cs.cost}$('d-go').disabled=racing||bal<200;const g=$('grid');g.innerHTML='';if(!inv.length){const e=document.createElement('div');e.className='emp';e.textContent='На складе пусто. Открой кейс!';g.appendChild(e);return}for(let i=inv.length-1;i>=0;i--)g.appendChild(mk(inv.at(i),i))}
+
 function openCase(){const cs=cases.at(cIdx);if(spin)return;if(cs.keyCase){if(nyKeys<1)return;nyKeys-=1;nyOpened+=1}else if(cs.bonus){if(bonusLeft()>0)return;lastBonus=Date.now()}else{if(bal<cs.cost)return;bal-=cs.cost}pStats.cases=(pStats.cases||0)+1;spin=true;lastI=-1;snd(320,520,.1,'sine',.1);vib(20);sync();trk.style.transition='none';trk.style.transform='translateX(0)';trk.innerHTML='';for(let i=0;i<45;i++){const s=rnd();if(i===35)won=s;trk.appendChild(mk(s,null))}const bw=$('rbox').offsetWidth,off=Math.floor(Math.random()*28)-14,tx=(35*100)+46-(bw/2)+8+off;function loop(){if(!spin)return;const x=Math.abs(new DOMMatrix(getComputedStyle(trk).transform).m41),idx=Math.floor((x+bw/2-8)/100);if(idx!==lastI){lastI=idx;snd(760,260,.03,'triangle',.09);vib(10)}requestAnimationFrame(loop)}setTimeout(()=>{trk.style.transition='transform 4s cubic-bezier(.12,.85,.2,1)';trk.style.transform='translateX(-'+tx+'px)';requestAnimationFrame(loop)},50);setTimeout(()=>{spin=false;if(won.tItem){treeSt[won.tItem]=true;snd(523,1046,.3,'sine',.16);vib(new Array(60,40,100));$('wico').innerHTML=svgs[won.ic||'lgt'];$('wtit').textContent=won.n;$('wrar').textContent='УКРАШЕНИЕ ДОБАВЛЕНО НА ЁЛКУ!';$('minst').style.display='none';$('msell').textContent='ЗАБРАТЬ';won=null;$('mdl').style.display='flex';sync();return}if(won.coins){const add=Number(won.coins);bal+=add;snd(523,1046,.3,'sine',.16);vib(new Array(60,40,100));$('wico').innerHTML=svgs.coin;$('wtit').textContent='+'+add+' МОНЕТ';$('wrar').textContent='ПОДАРОК ИЗ КЕЙСА';$('minst').style.display='none';$('msell').textContent='ЗАБРАТЬ';won=null;$('mdl').style.display='flex';sync();return}$('wico').innerHTML=svgs[won.ic||won.id||'bolt'];$('wtit').textContent=won.n;$('wrar').textContent=won.l;$('minst').style.display=canInst(won)?'block':'none';$('msell').textContent='+'+won.p+' 🪙';if(won.r==='legendary'||won.r==='epic'){snd(523,1046,.3,'sine',.16);setTimeout(()=>snd(659,1318,.35,'sine',.16),110);vib(new Array(60,40,100))}else{snd(440,660,.18,'triangle',.14);vib(40)}$('mdl').style.display='flex';sync()},4200)}
 function instW(){$('mdl').style.display='none';if(won&&canInst(won)){car[won.id]=won;won=null;snd(440,880,.18,'sine',.14);vib(30);sync()}}
 function keep(){$('mdl').style.display='none';if(won){inv.push(won);won=null;vib(10);sync()}}
