@@ -12,7 +12,7 @@ html,body{background:#090a0e;color:#f4f4f6;font-family:system-ui,-apple-system,s
 .flake{position:absolute;top:-24px;color:#fff;text-shadow:0 0 6px rgba(255,255,255,.9);animation:snowFall linear infinite}
 @keyframes snowFall{0%{transform:translateY(0) rotate(0deg)}100%{transform:translateY(115vmax) rotate(360deg)}}
 #app{display:flex;flex-direction:column;height:100vh;width:100vw;position:fixed;inset:0;opacity:0;transition:opacity .5s}
-  @media(orientation:portrait){#splash,#app{width:100vh;height:100vw;transform:rotate(90deg);transform-origin:top left;left:100vw;top:0}}
+@media(orientation:portrait){#splash,#app,.ovl{width:100vh;height:100vw;transform:rotate(90deg);transform-origin:top left;left:100vw;top:0}}
 .top{flex:0 0 auto;background:#11131a;border-bottom:1px solid #1f2330;position:relative;z-index:10}
 .hdr{display:flex;justify-content:space-between;align-items:center;padding:5px 12px;height:36px}
 .hdr h1{font-size:.9rem;font-weight:900;letter-spacing:.5px;display:flex;align-items:center;gap:6px}
@@ -143,25 +143,25 @@ html,body{background:#090a0e;color:#f4f4f6;font-family:system-ui,-apple-system,s
           <div class="s-inc" id="inc">+0 🪙/мин</div>
         </div>
         <div class="stage">
-          <div id="m8-wrap" onclick="revCar()" style="position:relative;display:flex;align-items:center;justify-content:center">
-            <div id="m8-glow" style="position:absolute;bottom:6px;width:270px;height:24px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(56,189,248,.65),transparent 70%);filter:blur(4px)"></div>
-                        <img id="car-img" src="Image.png" style="position:relative;z-index:2;max-height:195px;max-width:96%;object-fit:contain;">
-
+                    <div id="m8-wrap" onclick="revCar()" style="position:relative;width:340px;height:132px;display:flex;align-items:center;justify-content:center">
+            <div id="m8-glow" style="position:absolute;bottom:8px;width:250px;height:22px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(56,189,248,.65),transparent 70%);filter:blur(4px)"></div>
+            <img id="car-img" src="Image.png" style="position:relative;z-index:2;width:330px;height:132px;object-fit:contain;transform:scale(1.38)">
             <svg id="m8-fx" viewBox="0 0 340 132" style="position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none">
               <g id="m8-lgt" style="display:none">
-                <polygon id="m8-b1" points="118,69 52,88 78,96 124,72" fill="rgba(56,189,248,.42)"/>
-                <polygon id="m8-b2" points="65,61 12,76 34,83 69,64" fill="rgba(56,189,248,.38)"/>
-                <circle id="m8-d1" cx="120" cy="70" r="4" fill="#38bdf8"/><circle id="m8-d2" cx="67" cy="62" r="3.5" fill="#38bdf8"/>
+                <polygon id="m8-b1" points="118,74 35,96 68,108 124,78" fill="rgba(56,189,248,.45)"/>
+                <polygon id="m8-b2" points="86,61 14,78 40,88 91,65" fill="rgba(56,189,248,.4)"/>
+                <circle id="m8-d1" cx="120" cy="76" r="4.5" fill="#38bdf8"/><circle id="m8-d2" cx="88" cy="63" r="4" fill="#38bdf8"/>
               </g>
-              <g id="m8-kit" style="display:none"><path d="M 55 83 L 106 96 L 146 91 L 144 95 L 105 100 L 53 86 Z" fill="#090a0e" stroke="#a855f7" stroke-width="1"/></g>
-              <g id="m8-bmp" style="display:none"><path d="M 52 85 L 106 99 L 148 93 L 146 98 L 105 104 L 50 89 Z" fill="#090a0e" stroke="#fbbf24" stroke-width="1.2"/></g>
-              <g id="m8-whl" style="display:none"><circle cx="177" cy="83" r="15" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="5 3"/><circle cx="290" cy="61" r="10" fill="none" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="4 2"/></g>
-              <g id="m8-wng" style="display:none"><path d="M 284 44 L 281 35 L 285 35 L 288 44 Z M 302 41 L 300 33 L 304 33 L 306 41 Z" fill="#111827"/><path d="M 271 34 L 313 30 L 314 34 L 272 38 Z" fill="#090a0e" stroke="#ef4444" stroke-width="1.1"/></g>
-              <g id="m8-sp2" style="display:none"><path d="M 284 44 L 280 30 L 285 30 L 288 44 Z M 302 41 L 299 28 L 304 28 L 306 41 Z" fill="#111827"/><path d="M 268 29 L 316 25 L 317 29 L 269 33 Z" fill="#090a0e" stroke="#fbbf24" stroke-width="1.2"/><path d="M 271 35 L 313 31 L 314 34 L 272 38 Z" fill="#111827" stroke="#ef4444" stroke-width="1"/></g>
-              <g id="m8-roof" style="display:none"><rect x="212" y="34" width="11" height="4" rx="1.5" fill="#ef4444" transform="rotate(-8 212 34)"/><rect x="224" y="32" width="11" height="4" rx="1.5" fill="#3b82f6" transform="rotate(-8 224 32)"/></g>
-              <g id="m8-flm" style="display:none"><polygon points="306,66 328,60 318,67 332,71 306,71" fill="#f97316"/><polygon points="306,67 321,64 315,68 323,70 306,70" fill="#fef08a"/></g>
+              <g id="m8-kit" style="display:none"><path d="M 78 76 L 116 93 L 146 89 L 144 93 L 115 98 L 76 80 Z" fill="#090a0e" stroke="#a855f7" stroke-width="1.2"/></g>
+              <g id="m8-bmp" style="display:none"><path d="M 74 79 L 116 97 L 148 92 L 146 97 L 115 102 L 72 83 Z" fill="#090a0e" stroke="#fbbf24" stroke-width="1.4"/></g>
+              <g id="m8-whl" style="display:none"><circle cx="152" cy="79" r="14" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="5 3"/><circle cx="231" cy="57" r="10" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 2"/></g>
+              <g id="m8-wng" style="display:none"><path d="M 222 33 L 219 23 L 223 23 L 226 33 Z M 241 30 L 239 20 L 243 20 L 245 30 Z" fill="#111827"/><path d="M 208 22 L 253 17 L 254 22 L 209 27 Z" fill="#090a0e" stroke="#ef4444" stroke-width="1.2"/></g>
+              <g id="m8-sp2" style="display:none"><path d="M 222 33 L 218 17 L 223 17 L 226 33 Z M 241 30 L 238 14 L 243 14 L 245 30 Z" fill="#111827"/><path d="M 205 16 L 256 11 L 257 16 L 206 21 Z" fill="#090a0e" stroke="#fbbf24" stroke-width="1.3"/><path d="M 208 23 L 253 18 L 254 22 L 209 27 Z" fill="#111827" stroke="#ef4444" stroke-width="1"/></g>
+              <g id="m8-roof" style="display:none"><rect x="166" y="25" width="12" height="4.5" rx="1.5" fill="#ef4444" transform="rotate(-8 166 25)"/><rect x="179" y="23" width="12" height="4.5" rx="1.5" fill="#3b82f6" transform="rotate(-8 179 23)"/></g>
+              <g id="m8-flm" style="display:none"><polygon points="244,61 272,54 260,62 276,67 244,67" fill="#f97316"/><polygon points="244,62 263,58 256,63 266,66 244,66" fill="#fef08a"/></g>
             </svg>
           </div>
+
           <svg id="hero-svg" viewBox="0 0 440 140" onclick="revCar()" style="display:none">
             <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop id="bg1" offset="0%" stop-color="#dc2626"/><stop id="bg2" offset="50%" stop-color="#991b1b"/><stop id="bg3" offset="100%" stop-color="#450a0a"/></linearGradient><radialGradient id="ug" cx="50%" cy="50%" r="50%"><stop id="ug1" offset="0%" stop-color="#38bdf8" stop-opacity=".55"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></radialGradient><clipPath id="bclip"><path id="clip-p" d=""/></clipPath></defs>
             <ellipse cx="220" cy="126" rx="185" ry="11" fill="url(#ug)"/><ellipse cx="220" cy="123" rx="175" ry="7" fill="rgba(0,0,0,.75)"/>
